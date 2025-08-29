@@ -1,0 +1,77 @@
+Script started on 2024-12-01 08:22:40+00:00 [TERM="linux" TTY="/dev/pts/2" COLUMNS="160" LINES="50"]
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# ls
+[?2004l201540321.txt  [0m[01;34mcmake-build-debug[0m  CMakeLists.txt  main.c  [01;34mmain.dSYM[0m  source.asm
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# c[Kcat source.asm
+[?2004lTEST    START   1000
+FIRST   LDA     ALPHA
+        ADD     BETA
+        STA     GAMMA
+        LDCH    CHARZ
+        STCH    CHARZ
+        LDA     ALPHA,X
+        ADD     BETA,X
+        STA     GAMMA,X
+
+ALPHA   WORD    1
+BETA    WORD    2
+GAMMA   RESW    1
+CHARZ   BYTE    C'ZA'
+END     TEST[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# c[Kc[Ks[Ks[Kgcc -o main main.c[1@s[1@u[1@d[1@o[1@ [C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# ls
+[?2004l201540321.txt  [0m[01;34mcmake-build-debug[0m  CMakeLists.txt  [01;32mmain[0m  main.c  [01;34mmain.dSYM[0m  source.asm
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# sudo /[K./ [Kmain
+[?2004l1000 TEST START 1000
+1000 FIRST LDA ALPHA
+1003  ADD BETA
+1006  STA GAMMA
+1009  LDCH CHARZ
+100c  STCH CHARZ
+100f  LDA ALPHA,X
+1012  ADD BETA,X
+1015  STA GAMMA,X
+1018 ALPHA WORD 1
+101b BETA WORD 2
+101e GAMMA RESW 1
+1021 CHARZ BYTE C'ZA'
+1023  END TEST
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# s[Ksu[K[Kls
+[?2004l201540321.txt  [0m[01;34mcmake-build-debug[0m  CMakeLists.txt  intermediate.txt  listing.lst  [01;32mmain[0m  main.c  [01;34mmain.dSYM[0m  output.obj  source.asm
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# d[Kcat intermediate.txt
+[?2004l1000	TEST      	START     	1000      
+1000	FIRST     	LDA       	ALPHA     
+1003	          	ADD       	BETA      
+1006	          	STA       	GAMMA     
+1009	          	LDCH      	CHARZ     
+100C	          	STCH      	CHARZ     
+100F	          	LDA       	ALPHA,X   
+1012	          	ADD       	BETA,X    
+1015	          	STA       	GAMMA,X   
+1018	ALPHA     	WORD      	1         
+101B	BETA      	WORD      	2         
+101E	GAMMA     	RESW      	1         
+1021	CHARZ     	BYTE      	C'ZA'     
+1023	          	END       	TEST      
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# cat listing.lst
+[?2004l1   	1000	      	1000	TEST      	START     	1000      
+2   	1000	001018	1000	FIRST     	LDA       	ALPHA     
+3   	1003	18101B	1003	          	ADD       	BETA      
+4   	1006	0C101E	1006	          	STA       	GAMMA     
+5   	1009	501021	1009	          	LDCH      	CHARZ     
+6   	100C	541021	100C	          	STCH      	CHARZ     
+7   	100F	009018	100F	          	LDA       	ALPHA,X   
+8   	1012	18901B	1012	          	ADD       	BETA,X    
+9   	1015	0C901E	1015	          	STA       	GAMMA,X   
+10  	1018	000001	1018	ALPHA     	WORD      	1         
+11  	101B	000002	101B	BETA      	WORD      	2         
+12  	101E	      	101E	GAMMA     	RESW      	1         
+13  	1021	5A41  	1021	CHARZ     	BYTE      	C'ZA'     
+14  	1023	      	1023	          	END       	TEST      
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# cat output.oj[Kbj
+[?2004lH^TEST^001000^000023
+T^001000^0F^001018^18101B^0C101E^501021^541021^009018^18901B^0C901E^000001^000002
+T^001021^01^5A41
+E^001000
+[?2004hroot@barcysystemsoftware:/mnt/shared/SIC# [?2004l
+exit
+
+Script done on 2024-12-01 08:23:43+00:00 [COMMAND_EXIT_CODE="0"]

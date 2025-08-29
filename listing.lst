@@ -1,0 +1,14 @@
+1   	1000	      	1000	TEST      	START     	1000      
+2   	1000	001018	1000	FIRST     	LDA       	ALPHA     
+3   	1003	18101B	1003	          	ADD       	BETA      
+4   	1006	0C101E	1006	          	STA       	GAMMA     
+5   	1009	501021	1009	          	LDCH      	CHARZ     
+6   	100C	541021	100C	          	STCH      	CHARZ     
+7   	100F	009018	100F	          	LDA       	ALPHA,X   
+8   	1012	18901B	1012	          	ADD       	BETA,X    
+9   	1015	0C901E	1015	          	STA       	GAMMA,X   
+10  	1018	000001	1018	ALPHA     	WORD      	1         
+11  	101B	000002	101B	BETA      	WORD      	2         
+12  	101E	      	101E	GAMMA     	RESW      	1         
+13  	1021	5A41  	1021	CHARZ     	BYTE      	C'ZA'     
+14  	1023	      	1023	          	END       	TEST      
